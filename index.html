@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="The personal portfolio of MEDA K SHASHANK (Shashank Meda) — student, creator, developer in progress and the mind behind MASK STUDIOS." />
+  <title>MEDA K SHASHANK — Personal Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#080808;--panel:#111;--text:#f3f0eb;--muted:#a09b94;--line:rgba(255,255,255,.12);--accent:#d6ff5f;--max:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(8,8,8,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.12em;font-size:14px}.brand span{color:var(--accent)}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#c7c2bb;font-size:12px}.navlinks a:hover{color:var(--accent)}.nav-cta{border:1px solid var(--line);padding:10px 15px;border-radius:3px;color:var(--text)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:3px}
+    .hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:145px 0 90px;overflow:hidden}.hero:after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-180px;top:12%;background:radial-gradient(circle,rgba(214,255,95,.10),transparent 68%);filter:blur(15px);pointer-events:none}
+    .eyebrow,.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--accent)}.hero h1{font-size:clamp(56px,10.5vw,132px);line-height:.92;letter-spacing:-.085em;font-weight:800;margin:26px 0;position:relative;z-index:1}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(243,240,235,.72)}
+    .hero-copy{max-width:570px;color:#b5b0a8;font-size:clamp(15px,1.7vw,18px);margin:28px 0 34px}.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.04em;transition:.25s}.btn.primary{background:var(--accent);color:#10110a;border-color:var(--accent)}.btn:hover{transform:translateY(-3px);border-color:var(--accent)}.hero-bottom{position:absolute;bottom:28px;left:0;right:0;display:flex;justify-content:space-between;color:#777168;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+    section{padding:112px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:48px}.section-kicker{color:var(--accent);font:11px 'DM Mono',monospace;letter-spacing:.15em}.section-title{font-size:clamp(36px,6vw,66px);letter-spacing:-.065em;line-height:1.02;margin-top:12px}.section-note{max-width:300px;color:var(--muted);font-size:13px}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}.about-lead{font-size:clamp(21px,2.7vw,32px);line-height:1.4;letter-spacing:-.04em}.about-lead em{color:var(--accent);font-style:normal}.about-text{color:var(--muted);font-size:14px;margin-top:22px;max-width:620px}.info-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}.info{padding:19px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.info small{display:block;color:#817b73;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px}.info strong{font-size:13px;font-weight:600}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:145px;transition:.25s}.skill:hover,.project:hover{border-color:rgba(214,255,95,.55);transform:translateY(-4px)}.skill .num{font:11px 'DM Mono',monospace;color:var(--accent)}.skill h3{font-size:16px;margin:25px 0 5px}.skill p{font-size:12px;color:var(--muted)}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.project{background:var(--panel);border:1px solid var(--line);padding:30px;min-height:260px;display:flex;flex-direction:column;transition:.25s}.project-top{display:flex;justify-content:space-between;color:var(--accent);font:10px 'DM Mono',monospace;letter-spacing:.1em}.project h3{font-size:27px;letter-spacing:-.05em;margin:40px 0 10px}.project p{font-size:13px;color:var(--muted);max-width:440px}.project .status{margin-top:auto;padding-top:28px;color:#a9a39a;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
+    .mask-panel{position:relative;overflow:hidden;background:#111;border:1px solid var(--line);padding:clamp(28px,6vw,68px)}.mask-panel:after{content:"MS";position:absolute;right:-12px;bottom:-115px;font-size:clamp(190px,30vw,390px);font-weight:800;letter-spacing:-.12em;color:rgba(255,255,255,.025);pointer-events:none}.mask-panel h3{font-size:clamp(42px,8vw,88px);letter-spacing:-.08em;line-height:.95;margin:22px 0}.mask-panel p{max-width:570px;color:var(--muted);font-size:14px;margin-bottom:28px;position:relative;z-index:1}.mask-panel .eyebrow,.mask-panel h3,.mask-panel p,.mask-panel a{position:relative;z-index:1}
+    .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.milestone{background:var(--bg);padding:25px;min-height:170px}.milestone .year{color:var(--accent);font:11px 'DM Mono',monospace}.milestone h3{font-size:18px;margin:20px 0 8px}.milestone p{font-size:12px;color:var(--muted)}
+    .contact-wrap{display:grid;grid-template-columns:1fr .8fr;gap:60px}.contact-title{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.075em}.contact-title span{color:var(--accent)}.contact-copy{color:var(--muted);font-size:14px;margin-top:22px;max-width:460px}.contact-links{display:flex;flex-direction:column}.contact-link{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:13px}.contact-link span:last-child{color:var(--accent)}.contact-link:hover{color:var(--accent)}
+    footer{padding:28px 0;color:#777168;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:800px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0c0c0c;padding:22px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.about-grid,.contact-wrap{grid-template-columns:1fr;gap:35px}.skills-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:flex-start;flex-direction:column}.section-note{max-width:500px}.hero-bottom span:last-child{display:none}}
+    @media(max-width:560px){.container{width:min(var(--max),calc(100% - 34px))}nav{height:68px}.navlinks{top:68px}.hero{padding-top:125px;min-height:92svh}.hero h1{font-size:clamp(54px,16vw,88px)}section{padding:78px 0}.project-grid,.journey{grid-template-columns:1fr}.project{min-height:230px}.info{padding:15px}.skill{padding:18px;min-height:130px}.hero-bottom{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">MEDA K SHASHANK<span>.</span></a>
+        <div class="navlinks" id="navlinks">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#mask">MASK STUDIOS</a><a href="#journey">Journey</a><a class="nav-cta" href="#contact">Let's connect ↗</a>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">MENU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow reveal">Independent mind · Building what's next</div>
+        <h1 class="reveal">MEDA K<span>SHASHANK.</span></h1>
+        <p class="mono reveal" style="margin-top:18px;color:#b5b0a8">Also known as SHASHANK MEDA · Creator identity</p>
+        <p class="hero-copy reveal">A student, creator and aspiring entrepreneur exploring technology, building ideas and turning curiosity into meaningful work.</p>
+        <div class="actions reveal"><a class="btn primary" href="#projects">EXPLORE MY WORK <span>↗</span></a><a class="btn" href="#about">GET TO KNOW ME <span>↓</span></a></div>
+      </div>
+      <div class="container hero-bottom"><span>Personal portfolio · 2026</span><span>Scroll to explore ↓</span></div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="section-kicker">01 / THE PERSON</div><h2 class="section-title">A little about me.</h2></div><p class="section-note">Every big journey starts with curiosity, consistency and the courage to begin.</p></div>
+        <div class="about-grid">
+          <div class="reveal"><p class="about-lead">I'm MEDA K SHASHANK, also known as Shashank Meda. I believe in <em>learning by building</em> and creating things that can make a difference.</p><p class="about-text">I'm pursuing a B.Tech in Computer Science and Engineering (AI & Future Technologies) at Alliance University, Bengaluru. I'm developing my skills in programming and technology while exploring entrepreneurship and digital creativity. This website is my evolving record of that journey.</p></div>
+          <div class="info-grid reveal"><div class="info"><small>Official / Educational name</small><strong>MEDA K SHASHANK</strong></div><div class="info"><small>Creator name</small><strong>Shashank Meda</strong></div><div class="info"><small>Currently</small><strong>B.Tech student</strong></div><div class="info"><small>University</small><strong>Alliance University</strong></div><div class="info"><small>Field</small><strong>CSE · AI & Future Technologies</strong></div><div class="info"><small>Interests</small><strong>Technology · Creativity · Business</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="section-kicker">02 / WHAT I'M LEARNING</div><h2 class="section-title">Curiosity into capability.</h2></div><p class="section-note">These are areas I'm actively exploring and developing. The list will grow with real experience.</p></div>
+        <div class="skills-grid">
+          <article class="skill reveal"><div class="num">01</div><h3>Python</h3><p>Programming fundamentals and problem solving.</p></article>
+          <article class="skill reveal"><div class="num">02</div><h3>Web development</h3><p>Learning to build useful websites and applications.</p></article>
+          <article class="skill reveal"><div class="num">03</div><h3>Cybersecurity</h3><p>Exploring ethical hacking and security fundamentals.</p></article>
+          <article class="skill reveal"><div class="num">04</div><h3>Creative production</h3><p>Digital content, editing and visual storytelling.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="section-kicker">03 / SELECTED IDEAS</div><h2 class="section-title">Things I'm building.</h2></div><p class="section-note">An honest look at projects and concepts in development. More work will be added as it becomes ready to share.</p></div>
+        <div class="project-grid">
+          <article class="project reveal"><div class="project-top"><span>PROJECT 001</span><span>AI / SOFTWARE</span></div><h3>MASK AI</h3><p>An early-stage personal AI assistant concept focused on learning how to connect software, APIs and useful AI capabilities.</p><div class="status">In exploration · Prototype stage</div></article>
+          <article class="project reveal"><div class="project-top"><span>PROJECT 002</span><span>PLATFORM / STARTUP</span></div><h3>MASK GROCERIES</h3><p>A local grocery-commerce platform concept connecting customers, neighbourhood shops and delivery workflows.</p><div class="status">Planning · Early development</div></article>
+          <article class="project reveal"><div class="project-top"><span>PROJECT 003</span><span>CREATOR BRAND</span></div><h3>MASK STUDIOS</h3><p>A creative and technology-focused brand exploring digital content, software ideas and entrepreneurship.</p><div class="status">Building the foundation</div></article>
+          <article class="project reveal"><div class="project-top"><span>PROJECT 004</span><span>PERSONAL</span></div><h3>This portfolio</h3><p>A personal corner of the internet to document my progress, share projects and make it easier to connect.</p><div class="status">Live · Version 1.0</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mask">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="section-kicker">04 / THE CREATIVE VENTURE</div><h2 class="section-title">Beyond my name.</h2></div></div>
+        <div class="mask-panel reveal"><div class="eyebrow">A brand in the making</div><h3>MASK<br>STUDIOS<span style="color:var(--accent)">.</span></h3><p>CREATE · ENTERTAIN · INSPIRE. MASK STUDIOS is the brand through which I want to explore creative storytelling, digital experiences and technology-led ideas. The journey is still being built — and this is only the beginning.</p><a class="btn primary" href="https://youtube.com/@maskstudiosyt" target="_blank" rel="noopener noreferrer">VISIT MASK STUDIOS ON YOUTUBE ↗</a></div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="section-kicker">05 / THE ROAD AHEAD</div><h2 class="section-title">Still becoming.</h2></div><p class="section-note">A living timeline. I'll update it as I learn, build, collaborate and achieve new milestones.</p></div>
+        <div class="journey reveal"><article class="milestone"><div class="year">CHAPTER 01 · NOW</div><h3>Learn the fundamentals</h3><p>Strengthen programming, computer science and practical problem-solving skills.</p></article><article class="milestone"><div class="year">CHAPTER 02 · NEXT</div><h3>Build real projects</h3><p>Turn ideas into working products, publish work and gain practical experience.</p></article><article class="milestone"><div class="year">CHAPTER 03 · THE VISION</div><h3>Create meaningful ventures</h3><p>Grow MASK STUDIOS and build technology and creative projects with purpose.</p></article></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div class="reveal"><div class="section-kicker">06 / GET IN TOUCH</div><h2 class="contact-title">Have an idea?<br><span>Let's talk.</span></h2><p class="contact-copy">Open to connecting with fellow learners, creators, developers and people who enjoy building interesting things.</p></div>
+        <div class="contact-links reveal"><a class="contact-link" href="mailto:maskstudiosyt@gmail.com"><span>Email</span><span>maskstudiosyt@gmail.com ↗</span></a><a class="contact-link" href="https://youtube.com/@maskstudiosyt" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span>MASK STUDIOS ↗</span></a><a class="contact-link" href="https://instagram.com/mask_studios.r" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@mask_studios.r ↗</span></a><a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>Add my profile ↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> MEDA K SHASHANK</span><span>CREATE · LEARN · BUILD · REPEAT</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Reveal elements as they enter the screen
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+    // Keep the footer year current
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
